@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Ôn vấn đáp dệt thoi</title>
+<meta name="claude:search" content="Trang ôn thi vấn đáp về máy dệt kiếm, mắc sợi và kiểm tra vải, dạng thẻ ghi nhớ (flashcard). Người học đọc câu hỏi, tự nói câu trả lời, mở đáp án theo khuôn 1–3–1 rồi tự chấm. Mỗi câu thuộc thêm một sợi ngang vào tấm vải trên khung dệt màu xanh. Có bốc thăm 5 câu, hình máy dệt chín bộ phận, bảng cặp dễ nhầm và con số cần nhớ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Encode+Sans+Semi+Condensed:wght@600;700&display=swap">
+<style>
+/* Màu lấy từ xưởng: thân máy dệt xanh, vải trắng, nút dừng đỏ. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d161d);--ink:light-dark(#10202b,#e9f0f4);--sub:light-dark(#4a5b67,#a6b6c1);--line:light-dark(#d3dbe0,#2a3944);--slot:light-dark(#f1f3f4,#16232d);--loom:light-dark(#14527f,#0f3f63);--blue:light-dark(#14527f,#7fc0ec);--red:light-dark(#cf2a1e,#ff7565)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:'Encode Sans Semi Condensed','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}p{margin:0}
+a{color:var(--blue)}
+button,select{font:600 16px/1.2 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;min-height:46px;padding:8px 16px;cursor:pointer}
+button:hover,select:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.lead{color:var(--sub);max-width:64ch;margin:10px 0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+#on{display:grid;grid-template-columns:minmax(230px,36%) minmax(0,1fr);min-height:min(100vh,820px)}
+#loom{background:var(--loom);color:#fff;display:flex;flex-direction:column;padding-top:28px}
+#loom h1{font-size:clamp(28px,3.6vw,44px);padding:0 max(24px,2.4vw)}
+#dem{padding:14px max(24px,2.4vw) 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#dem .big{font-size:clamp(52px,7vw,92px);line-height:.95;font-variant-numeric:tabular-nums}
+#khung{flex:1;min-height:280px;display:block;width:100%}
+#the{padding:24px max(24px,4vw) 32px;display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap}.bar select{flex:1 1 210px}.bar>button{flex:0 1 auto}#dem small{flex:1 0 100%;font-size:15px;opacity:.85}
+#meta{color:var(--sub);display:flex;justify-content:space-between;gap:12px}
+#cau{font-size:clamp(25px,3vw,36px)}
+.o{display:grid;grid-template-columns:52px minmax(0,1fr);width:100%;text-align:left;background:var(--slot);border:0;border-radius:10px;padding:14px 18px 14px 0;min-height:64px;align-items:start;font-weight:400;line-height:1.5}
+.o>.big{font-size:32px;text-align:center;color:var(--blue);line-height:1.1}
+button.o{align-items:center;color:var(--sub)}button.o:hover{background:var(--line)}
+.o b.l{display:block;font-size:14px;color:var(--sub);font-weight:600}
+.o ol{margin:0;padding-left:1.3em}.o li{padding:2px 0}
+#slots{display:grid;gap:10px}
+#act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#yes{background:var(--loom);border-color:var(--loom);color:#fff}
+#no{border-color:var(--red);color:var(--red)}
+#di{display:flex;justify-content:space-between;gap:10px}
+#di button,.txt{border-color:transparent;background:none;padding-inline:4px;color:var(--blue)}
+#ds{border-top:1.5px solid var(--line);margin-top:auto;padding-top:6px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:46px}
+#list h3{font-size:17px;margin:18px 0 4px}
+#list button{display:grid;grid-template-columns:18px 2.2em minmax(0,1fr);gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;font-weight:400;line-height:1.4;background:none}
+#list i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:4px}
+#list i.k{background:var(--blue);border-color:var(--blue)}#list i.w{background:var(--red);border-color:var(--red)}
+@media(max-width:760px){#the>.bar>button{flex:1 1 40%}#the>.bar select{flex:1 0 100%}}
+@media(max-width:640px){#dem small{display:none}#on{display:block}#loom{padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}#loom h1{padding:0 0 12px 16px}#dem{padding:0 16px 10px 8px;display:block;text-align:right;line-height:1.2}#dem .big{font-size:44px}#khung{grid-column:1/-1;height:104px;min-height:0}#the{padding:18px 16px 28px}}
+</style>
+<main>
+<section id="on">
+ <div id="loom"><h1>Ôn vấn đáp dệt thoi</h1><div id="dem" aria-live="polite"><span class="big" id="so">0</span> <span>trên 37 câu đã thuộc</span><small>Mỗi câu thuộc dệt thêm một sợi ngang.</small></div><svg id="khung" role="img" aria-label="Tấm vải trên khung dệt, mỗi câu đã học là một sợi ngang"></svg></div>
+ <div id="the">
+  <div class="bar"><select id="loc" aria-label="Chọn nhóm câu hỏi">
+   <option value="all">Tất cả 37 câu</option><option value="star">14 câu cốt lõi ★</option><option value="weak">Câu chưa chắc</option><option value="new">Câu chưa học</option>
+   <option value="Chương 2">Chương 2: Máy dệt kiếm</option><option value="Chương 3">Chương 3: Mắc sợi</option><option value="Chương 4">Chương 4: Kiểm tra vải</option><option value="Chương 1">Chương 1: Công ty, an toàn</option><option value="Kiến thức">Kiến thức ngoài báo cáo</option></select>
+   <button id="tron">Trộn câu</button><button id="boc">Bốc thăm 5 câu</button></div>
+  <div id="card"></div>
+  <details id="ds"><summary>Danh sách 37 câu</summary><div id="list"></div><button class="txt" id="xoa">Xóa tiến độ</button></details>
+ </div>
+</section>
+
+<style>
+#card{display:grid;gap:16px}
+#may{background:var(--slot)}
+#may svg{display:block;width:100%;min-width:600px;height:auto}
+#may .y{fill:none;stroke:var(--ink);stroke-width:2}#may .v{fill:none;stroke:var(--ink);stroke-width:6}
+#may .s{fill:var(--bg);stroke:var(--sub);stroke-width:1.5}#may .f{fill:var(--sub)}
+.bd{cursor:pointer}.bd circle{fill:var(--loom);stroke:var(--bg);stroke-width:2}.bd text{fill:#fff;font:600 17px 'Be Vietnam Pro',sans-serif;text-anchor:middle}
+.bd.c circle{fill:var(--red)}.bd.c text{fill:var(--bg)}
+#bp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin:20px 0 12px}
+#bp h3{margin-bottom:8px}
+#bp button{display:grid;grid-template-columns:30px minmax(0,1fr);width:100%;text-align:left;margin-bottom:8px;font-weight:400;line-height:1.35;align-items:center}
+#bp button b:first-child{color:var(--blue)}#bp .c{border-color:var(--red)}
+@media(max-width:640px){#bp{grid-template-columns:1fr}}
+</style>
+<section id="may" class="band"><div class="in">
+ <h2>Chín bộ phận trên máy dệt kiếm</h2>
+ <p class="lead">Nhìn số trên hình, tự nói tên và công dụng, rồi bấm vào số để kiểm tra. Sợi dọc đi từ trái sang phải.</p>
+ <div class="scroll"><svg viewBox="24 84 716 274" role="group" aria-label="Máy dệt kiếm nhìn từ bên hông, đánh số chín bộ phận">
+  <path class="y" d="M74.6 243.1L174.2 220.2L262 220M262 220L326 170L500 220M262 220L350 270L500 220"/><path class="v" d="M500 220H640A18 18 0 0 1 653 225.5L712 287"/>
+  <circle class="s" cx="84" cy="284" r="42"/><circle class="s" cx="84" cy="284" r="30"/><circle class="s" cx="176" cy="229" r="8"/>
+  <g class="f"><rect x="204" y="212" width="4" height="46"/><rect x="216" y="212" width="4" height="46"/><rect x="228" y="212" width="4" height="46"/><rect x="240" y="212" width="4" height="46"/></g>
+  <rect class="s" x="321" y="124" width="10" height="98" rx="3"/><rect class="s" x="345" y="218" width="10" height="104" rx="3"/><circle cx="326" cy="170" r="3.5" fill="currentColor"/><circle cx="350" cy="270" r="3.5" fill="currentColor"/>
+  <rect class="f" x="406" y="138" width="5" height="164"/><path class="y" d="M388 318H428M394 312L388 318L394 324M422 312L428 318L422 324" style="stroke:var(--sub)"/>
+  <rect x="447" y="213" width="18" height="15" rx="3" fill="var(--red)"/><path d="M456 229V262M500 184V214M566 184V198" stroke="var(--sub)" stroke-width="1.5"/><circle cx="500" cy="220" r="6" fill="currentColor"/>
+  <circle class="s" cx="566" cy="207" r="10"/><circle class="s" cx="640" cy="241" r="19"/><circle class="s" cx="690" cy="318" r="36"/>
+  <g id="bds"></g></svg></div>
+ <div id="bp"></div><button id="hien">Hiện hết tên</button>
+</div></section>
+
+<style>
+#cap table{width:100%;border-collapse:collapse}#cap td{width:50%;padding:14px 16px 14px 0;border-top:1.5px solid var(--line);vertical-align:top}#cap td+td{padding:14px 0 14px 16px}
+#cap td b{display:block;font:700 20px/1.2 'Encode Sans Semi Condensed',sans-serif;color:var(--blue)}
+</style>
+<section id="cap" class="band"><div class="in"><h2>Cặp dễ nhầm</h2><p class="lead">Đọc ngang từng hàng, nói được điểm khác nhau là đạt.</p><table><tbody id="tb"></tbody></table></div></section>
+
+<style>
+#con{background:var(--loom);color:#fff}
+#con dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px 32px;margin:28px 0 0}
+#con dt{font:700 clamp(28px,3.4vw,38px)/1.1 'Encode Sans Semi Condensed',sans-serif}#con dd{margin:6px 0 0}
+</style>
+<section id="con" class="band"><div class="in"><h2>Con số phải thuộc</h2><dl id="dl"></dl></div></section>
+
+<style>
+#van ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}
+#van li{border-top:1.5px solid var(--line);padding:18px 0 22px;display:grid;gap:8px;align-content:start}
+#van li p:first-of-type{color:var(--sub)}
+</style>
+<section id="van" class="band"><div class="in"><h2>Sáu chỗ báo cáo dễ bị hỏi vặn</h2><p class="lead">Báo cáo viết thiếu hoặc chưa rõ ở những chỗ này, nên chuẩn bị trước câu trả lời.</p><ul id="ul"></ul></div></section>
+</main>
+
+<script>
+{
+const D=[
+{"n": 1, "s": 1, "ch": "Chương 2: Máy dệt kiếm", "q": "Máy dệt kiếm là gì?", "a": "Máy dệt kiếm là máy dệt vải dùng đầu kiếm kẹp sợi ngang và đưa qua khoảng mở giữa hai lớp sợi dọc.", "p": ["Khung go nâng, hạ sợi dọc để mở miệng vải.", "Kiếm kẹp sợi ngang và đưa qua miệng vải.", "Lược dồn sợi ngang vào vải, rồi lô kéo đưa vải đi một đoạn."], "l": "Ví dụ", "e": "Ở xưởng, búp sợi ngang đặt trên giá bên hông máy, kiếm lấy sợi từ đó."},
+{"n": 2, "s": 1, "ch": "Chương 2: Máy dệt kiếm", "q": "Trình bày đường đi của sợi dọc trên máy dệt.", "a": "Sợi dọc đi từ trục dệt phía sau, đan với sợi ngang ở đường dệt, rồi thành vải cuốn vào trục phía trước.", "p": ["Cấp sợi: trục dệt → bộ phận dẫn sợi → lamen.", "Tạo vải: mắt go → khe lược → đường dệt.", "Thu vải: bộ giữ biên → lô kéo → trục cuộn."], "l": "Mẹo nhớ", "e": "đọc liền bảy chữ “Trục, Lamen, Go, Lược, Biên, Kéo, Cuộn”."},
+{"n": 3, "s": 1, "ch": "Chương 2: Máy dệt kiếm", "q": "Một chu kỳ dệt gồm những giai đoạn nào?", "a": "Có bốn giai đoạn, nhớ bốn chữ **Mở, Đưa, Rút, Đập**.", "p": ["Mở miệng vải: khung go tách sợi dọc thành hai lớp, lược lùi lại.", "Đưa sợi ngang rồi rút kiếm: kiếm mang sợi vào giữa hai lớp, sau đó rời khỏi đường đi của lược.", "Đập sợi: lược tiến đến đường dệt, dồn sợi ngang vào vải."], "l": "Ví dụ", "e": "Sau mỗi chu kỳ, lô kéo dịch vải một đoạn để chuẩn bị cho sợi ngang kế tiếp."},
+{"n": 4, "s": 0, "ch": "Chương 2: Máy dệt kiếm", "q": "Vì sao khung go, kiếm và lược phải phối hợp đúng thời điểm?", "a": "Vì cả ba cùng làm việc trong một vùng hẹp, sai nhịp là chạm vào nhau hoặc chạm vào sợi.", "p": ["Khi kiếm vào, miệng vải phải mở đủ rộng.", "Khi kiếm đang ở trong, lược phải nằm phía sau.", "Lược chỉ được tiến khi kiếm đã rút ra."], "l": "Ví dụ", "e": "Sau bảo dưỡng phải kiểm tra lại thời điểm kiếm vào và ra so với hành trình của lược."},
+{"n": 5, "s": 0, "ch": "Chương 2: Máy dệt kiếm", "q": "Truyền động chính của máy hoạt động thế nào?", "a": "Động cơ truyền mômen đến trục chính, rồi chuyển động quay được biến thành ba chuyển động làm việc.", "p": ["Khung go: nâng lên, hạ xuống.", "Kiếm: đi vào, đi ra.", "Giá lược: dao động tiến, lùi."], "l": "Ví dụ", "e": "Khung máy phải cứng để các cụm này giữ đúng vị trí khi kiếm và lược đổi chiều liên tục."},
+{"n": 6, "s": 0, "ch": "Chương 2: Máy dệt kiếm", "q": "Cơ cấu nhả sợi dùng để làm gì? Vì sao phải bù khi cuộn sợi nhỏ dần?", "a": "Cơ cấu nhả sợi giữ sức căng sợi dọc ổn định từ lúc trục đầy đến lúc gần hết.", "p": ["Vải bị kéo về trước bao nhiêu, trục phải cấp thêm sợi tương ứng.", "Càng dệt, đường kính cuộn sợi càng nhỏ.", "Cùng một góc quay, cuộn nhỏ nhả ít sợi hơn, nên trục phải quay nhiều hơn để bù."], "l": "Ví dụ", "e": "Giống cuộn giấy: lõi càng nhỏ, quay một vòng kéo ra càng ít."},
+{"n": 7, "s": 1, "ch": "Chương 2: Máy dệt kiếm", "q": "Lamen là gì? Máy dừng khi đứt sợi dọc bằng cách nào?", "a": "Lamen là lá mỏng do từng sợi dọc đỡ, dùng để phát hiện sợi đứt và báo máy dừng.", "p": ["Mỗi đầu sợi dọc đỡ một lá lamen.", "Sợi đứt thì lá rơi xuống, tác động lên cơ cấu dừng máy.", "Nhìn lá nào rơi là biết sợi nào cần nối."], "l": "Ví dụ", "e": "Khi bảo dưỡng phải làm sạch bụi xơ, cặn hồ và kiểm tra lá lamen còn thẳng không."},
+{"n": 8, "s": 1, "ch": "Chương 2: Máy dệt kiếm", "q": "Dây go, khung go và miệng vải liên quan với nhau thế nào?", "a": "Khung go mang các dây go lên xuống để tách sợi dọc, tạo ra miệng vải.", "p": ["Mỗi dây go có một mắt để luồn sợi dọc.", "Các dây go trên cùng một khung chuyển động cùng lúc.", "Các khung lệch độ cao thì sợi tách thành lớp trên và lớp dưới. Khoảng trống ở giữa là miệng vải."], "l": "Ví dụ", "e": "Miệng vải phải mở đủ để đầu kiếm đi qua mà không chạm sợi dọc."},
+{"n": 9, "s": 0, "ch": "Chương 2: Máy dệt kiếm", "q": "Máy một kiếm khác máy hai kiếm ở điểm nào?", "a": "Một kiếm mang sợi đi hết khổ vải, còn hai kiếm trao sợi cho nhau ở gần giữa khổ.", "p": ["Một kiếm: mang sợi từ bên cấp sang biên đối diện rồi rút ra.", "Hai kiếm: kiếm trao đưa sợi đến gần giữa, kiếm nhận kéo tiếp về biên kia.", "Điều kiện của hai kiếm: gặp đúng vị trí, đúng thời điểm để sợi luôn được giữ."], "l": "Ví dụ", "e": "Giống chạy tiếp sức, hai người phải trao gậy đúng lúc."},
+{"n": 10, "s": 0, "ch": "Chương 2: Máy dệt kiếm", "q": "Sợi ngang được giữ căng bằng cách nào?", "a": "Nhờ mắt dẫn, bộ hãm và bộ dự trữ sợi, vì tốc độ kéo của kiếm luôn thay đổi.", "p": ["Mắt dẫn định hướng đường đi của sợi.", "Bộ hãm tạo lực cản, để sợi không chùng khi kiếm giảm tốc.", "Bộ dự trữ cuốn sẵn sợi lên tang, nên kiếm kéo lúc nào cũng đủ sợi."], "l": "Ví dụ", "e": "Kiếm tăng tốc ở đầu hành trình và giảm tốc ở cuối, nên cuối hành trình sợi dễ chùng nhất."},
+{"n": 11, "s": 0, "ch": "Chương 2: Máy dệt kiếm", "q": "Lược dệt có tác dụng gì?", "a": "Lược vừa chia đều sợi dọc theo khổ vải, vừa đập sợi ngang vào đường dệt.", "p": ["Cấu tạo: nhiều lá kim loại mỏng song song, sợi dọc luồn qua các khe.", "Khi lùi: nhường chỗ cho kiếm đưa sợi.", "Khi tiến: đẩy sợi ngang mới sát vào sợi trước."], "l": "Ví dụ", "e": "Đường dệt chính là ranh giới giữa sợi dọc còn rời và phần vải đã thành."},
+{"n": 12, "s": 0, "ch": "Chương 2: Máy dệt kiếm", "q": "Bộ giữ biên và biên phụ dùng để làm gì?", "a": "Bộ giữ biên chống co ngang, còn biên phụ giữ đầu sợi ngang trong lúc lược đập.", "p": ["Vải co vì sợi ngang uốn quanh sợi dọc, kéo hai mép vào trong.", "Bộ giữ biên, còn gọi là quả kẹp, đặt gần đường dệt để giữ hai mép.", "Biên phụ làm xong việc thì dao cắt bỏ, dải sợi thừa được dẫn ra chỗ thu gom."], "l": "Ví dụ", "e": "Khi kiểm tra cụm này, xem vòng giữ biên có quay không và lưỡi dao có còn tốt không."},
+{"n": 13, "s": 1, "ch": "Chương 2: Máy dệt kiếm", "q": "Bộ phận nào quyết định mật độ sợi ngang?", "a": "Lô kéo, vì mỗi lượt dệt nó kéo vải đi một đoạn xác định.", "p": ["Lô kéo dịch chuyển vải nhờ ma sát với mặt vải.", "Mỗi lượt kéo càng ngắn thì sợi ngang càng dày.", "Trục cuộn chỉ thu vải, cuộn càng to thì phải quay càng chậm để vải luôn căng đều."], "l": "Ví dụ", "e": "Mật độ 20 sợi/cm thì mỗi lượt kéo 1/20 cm, tức 0,5 mm."},
+{"n": 14, "s": 0, "ch": "Chương 2: Máy dệt kiếm", "q": "Trước khi bảo dưỡng máy phải làm gì?", "a": "Phải chắc chắn máy không thể tự chạy lại rồi mới được chạm vào.", "p": ["Cô lập nguồn năng lượng và ngăn máy khởi động lại.", "Xử lý năng lượng còn tích trữ, xác nhận an toàn.", "Làm xong phải lắp lại tấm che, kiểm tra vùng máy rồi mới chạy thử."], "l": "Ví dụ", "e": "Nút dừng khẩn cấp chỉ dùng khi có nguy hiểm trực tiếp, không thay được bước cô lập nguồn."},
+{"n": 15, "s": 1, "ch": "Chương 3: Mắc sợi", "q": "Mắc sợi là gì? Trục sau mắc phải đạt yêu cầu gì?", "a": "Mắc sợi là gom các đầu sợi từ nhiều búp, xếp song song rồi cuốn thành trục sợi dọc.", "p": ["Đủ số đầu sợi, đúng thứ tự.", "Đủ chiều dài, đúng khổ mắc.", "Lực căng đồng đều giữa các sợi."], "l": "Ví dụ", "e": "Lực căng không đều thì sợi bị chùng, trục bị lồi lõm."},
+{"n": 16, "s": 1, "ch": "Chương 3: Mắc sợi", "q": "Trình bày cách mắc phân băng.", "a": "Quấn từng băng sợi nằm sát nhau lên trống, đủ số băng thì chuyển cả tấm sợi sang trục.", "p": ["Chuẩn bị: đọc phiếu công nghệ, lắp búp lên giá, luồn sợi qua cụm dẫn, bộ tạo sức căng và lược.", "Quấn băng: cài chiều dài, bề rộng băng và tốc độ, rồi quấn lần lượt từng băng lên trống.", "Chuyển trục: cuốn đồng thời cả tấm sợi từ trống sang trục, kiểm tra rồi bàn giao."], "l": "Ví dụ", "e": "Xưởng dùng máy SHGA-215, máy có cơ cấu dừng khi đứt sợi hoặc khi đủ chiều dài đã cài."},
+{"n": 17, "s": 0, "ch": "Chương 3: Mắc sợi", "q": "Máy mắc gồm những bộ phận chính nào?", "a": "Máy mắc có ba cụm: giá mắc, cụm dẫn với lược mắc, trống mắc với trục sợi.", "p": ["Giá mắc: giữ các búp để cấp nhiều đầu sợi cùng lúc.", "Cụm dẫn và lược mắc: tách sợi, xếp đúng thứ tự và đúng bề rộng băng.", "Trống và trục: trống nhận từng băng, trục nhận cả tấm sợi."], "l": "Ví dụ", "e": "Hình 3.5 chụp một băng hẹp trên trống, Hình 3.6 chụp tấm sợi rộng ở cụm trục."},
+{"n": 18, "s": 1, "ch": "Chương 3: Mắc sợi", "q": "Có 1.320 đầu sợi, khổ 168 cm, dài 2.000 m, chia 6 băng. Tính số đầu, khổ băng và khối lượng sợi.", "a": "Mỗi băng 220 đầu sợi, rộng 28 cm. Cả trục cần khoảng 155,7 kg sợi, đã tính hao hụt.", "p": ["Số đầu mỗi băng: 1.320 ÷ 6 = **220 đầu**.", "Khổ mỗi băng: 168 ÷ 6 = **28 cm**.", "Khối lượng: 1.320 × 2.000 m ÷ 17 m/g ≈ 155.300 g = **155,3 kg**. Cộng hao hụt 0,25% thành **155,7 kg**."], "l": "Ví dụ khi thầy đổi số", "e": "1.500 đầu, khổ 150 cm, 5 băng thì mỗi băng 300 đầu, rộng 30 cm, mật độ 1.500 ÷ 150 = 10 sợi/cm."},
+{"n": 19, "s": 0, "ch": "Chương 3: Mắc sợi", "q": "Nm34/2 nghĩa là gì? Vì sao lấy 17 m/g để tính?", "a": "Nm là chỉ số mét, cho biết 1 gam sợi dài bao nhiêu mét. Nm34/2 là hai sợi đơn Nm34 xe lại với nhau.", "p": ["Một sợi đơn Nm34: 1 gam dài 34 m.", "Xe hai sợi thì cùng chiều dài nặng gấp đôi, nên 1 gam chỉ còn 34 ÷ 2 = 17 m.", "Nm càng lớn thì sợi càng mảnh."], "l": "Ví dụ", "e": "Con số 17 m/g này chính là mẫu số trong bài tính khối lượng ở câu 18."},
+{"n": 20, "s": 0, "ch": "Chương 3: Mắc sợi", "q": "Dây dịp dùng để làm gì?", "a": "Dây dịp giữ đúng thứ tự các đầu sợi để khâu sau không bị lẫn.", "p": ["Đặt ở đầu và gần cuối mỗi băng.", "Dùng khổ răng chia tách sợi thành hai lớp rồi luồn dây vào giữa.", "Khi xâu go và xâu lược, cứ theo thứ tự đó mà lấy sợi."], "l": "Ví dụ", "e": "Với hàng có sọc, lẫn thứ tự sợi là sai thứ tự màu."},
+{"n": 21, "s": 0, "ch": "Chương 3: Mắc sợi", "q": "Khi chuyển sợi từ trống sang trục cần chú ý gì?", "a": "Phải giữ đúng thứ tự sợi và căn thẳng hai biên.", "p": ["Đo bề rộng tấm sợi trên guồng, chỉnh khổ trục cho khớp.", "Căn mép tấm sợi thẳng với mặt trong lá sen, tức đĩa chặn ở hai đầu trục.", "Lúc đầu quấn chậm để kiểm tra sức căng và hai biên."], "l": "Ví dụ", "e": "Lá sen chưa cân thì biên trục bị gồ hoặc lệch."},
+{"n": 22, "s": 1, "ch": "Chương 3: Mắc sợi", "q": "Kể các lỗi thường gặp khi mắc sợi và cách xử lý.", "a": "Có bốn lỗi: mất sợi, chồng băng, sợi chùng, lệch biên. Lỗi nào cũng nói theo thứ tự lỗi, nguyên nhân, cách xử lý.", "p": ["Mất sợi: do đứt sợi, bỏ sót đầu hoặc bộ báo đứt hỏng. Dừng máy, kiểm tra bộ báo đứt, tìm đúng đầu sợi và nối lại.", "Chồng băng, chéo sợi: do phân sợi qua lược không đều hoặc bước dịch chuyển sai. Kiểm tra đường luồn, mép băng và bước dịch chuyển.", "Sợi chùng, trục lồi lõm: do lực căng không đều. Kiểm tra bộ căng sợi và khí nén, chỉnh theo quy định."], "l": "Ví dụ", "e": "Biên trục gồ hoặc lệch là do lá sen chưa cân, phải đo lại khổ và căn hai mép trước khi quấn tiếp."},
+{"n": 23, "s": 0, "ch": "Chương 3: Mắc sợi", "q": "Trước khi bàn giao trục phải kiểm tra những gì?", "a": "Kiểm tra sợi, kích thước, mặt cuốn và nhãn trục.", "p": ["Số đầu và thứ tự: không thiếu, không thừa, không bắt chéo.", "Chiều dài và khổ: đúng quy cách mã hàng.", "Lực căng và bề mặt: mặt cuốn phẳng, hai biên ổn định, không có khe giữa các băng."], "l": "Ví dụ", "e": "Nhãn trục phải có mã hàng, lô sợi, số trục và chiều dài thực tế, khớp với phiếu."},
+{"n": 24, "s": 0, "ch": "Chương 4: Kiểm tra chất lượng vải", "q": "Vì sao phải kiểm tra vải sau khi dệt?", "a": "Để tìm ra lỗi trước khi vải chuyển sang khâu sau.", "p": ["Biết tình trạng bề mặt vải.", "Phát hiện sai lệch trong cấu trúc dệt.", "Kiểm soát khổ và chiều dài khi có yêu cầu."], "l": "Ví dụ", "e": "Ghi lỗi chính xác còn giúp xưởng tìm nguyên nhân, tránh lặp lại lỗi cũ."},
+{"n": 25, "s": 1, "ch": "Chương 4: Kiểm tra chất lượng vải", "q": "Trình bày quy trình kiểm tra vải.", "a": "Chuẩn bị xong thì soi, thấy lỗi thì dừng, xử lý hoặc đánh dấu, rồi ghi nhận và bàn giao.", "p": ["Chuẩn bị: đối chiếu mã lô, mã vải, kiểm tra đèn soi và dụng cụ, đưa vải vào phẳng, không xoắn, không gấp mép.", "Soi: cho vải chạy vừa tầm mắt, nhìn từ biên này sang biên kia, thấy bất thường thì dừng máy.", "Xử lý và ghi: sửa lỗi nhẹ hoặc đánh dấu, soi lại chỗ đó, ghi chiều dài, vị trí và dạng lỗi."], "l": "Ví dụ", "e": "Khi soi, chú ý chỗ thay đổi độ sáng, màu sắc hoặc sợi không đều."},
+{"n": 26, "s": 0, "ch": "Chương 4: Kiểm tra chất lượng vải", "q": "Máy kiểm tra vải có những bộ phận nào?", "a": "Máy có phần dẫn vải, phần soi sáng và phần điều khiển kèm đo chiều dài.", "p": ["Khung và trục dẫn: đưa vải qua vùng soi, giữ mặt vải trải đều.", "Bề mặt soi có đèn: tạo độ tương phản để thấy sợi, vết bẩn và lỗi.", "Cụm nút và bộ đếm: điều khiển vải chạy, nút đỏ dừng khẩn cấp, bánh xe đo chiều dài."], "l": "Ví dụ", "e": "Dụng cụ đi kèm là kéo bấm chỉ và dụng cụ đầu nhọn để xử lý lỗi nhẹ."},
+{"n": 27, "s": 1, "ch": "Chương 4: Kiểm tra chất lượng vải", "q": "Kể các dạng lỗi thường gặp trên vải dệt thoi.", "a": "Em chia lỗi theo hướng: lỗi dọc, lỗi ngang và lỗi cục bộ.", "p": ["Lỗi dọc: đứt hoặc thiếu sợi dọc, thấy vệt chạy dọc. Đánh dấu và báo kỹ thuật.", "Lỗi ngang: thiếu sợi ngang do cấp sợi không đủ, thấy vệt chạy ngang. Ghi nhận và phân loại.", "Lỗi cục bộ: sợi nổi, nút sợi, vết bẩn, lỗ thủng, rách, lỗi biên."], "l": "Ví dụ", "e": "Sợi thừa nhẹ thì sửa nếu được phép, còn lỗ thủng thì đánh dấu, không tự cắt bỏ."},
+{"n": 28, "s": 0, "ch": "Chương 4: Kiểm tra chất lượng vải", "q": "Lỗi nào được tự sửa, lỗi nào không?", "a": "Chỉ sửa lỗi nhẹ được phép, còn lỗi làm hỏng kết cấu vải thì báo người phụ trách.", "p": ["Được sửa: sợi thừa, sợi nổi. Tách sợi ra khỏi mặt vải rồi cắt gọn bằng kéo bấm.", "Khi sửa: vải phải dừng, không kéo giật, không cắt vào sợi cấu tạo chính.", "Không tự sửa: sợi đứt, lỗ thủng, tổn thương kết cấu."], "l": "Ví dụ", "e": "Sửa xong phải soi lại xem có bị thủng, xô lệch hoặc xước không."},
+{"n": 29, "s": 0, "ch": "Chương 4: Kiểm tra chất lượng vải", "q": "Dựa vào đâu để kết luận vải đạt hay không đạt?", "a": "Dựa vào mức độ lỗi so với yêu cầu chất lượng của mã hàng, không kết luận chỉ từ ảnh.", "p": ["Loại lỗi và vị trí lỗi.", "Kích thước lỗi và số lần xuất hiện.", "Yêu cầu của mã hàng, hoặc thang chấm điểm nếu đơn vị có quy định."], "l": "Ví dụ, ngoài báo cáo", "e": "[Hệ 4 điểm](https://www.eurofins.com/assurance/consumer-products/resources/articles/7-things-you-need-to-know-about-fabric-inspection/) tính 1 điểm cho lỗi dài đến khoảng 7 cm và 4 điểm cho lỗi dài trên 22 cm."},
+{"n": 30, "s": 1, "ch": "Chương 1: Công ty và an toàn lao động", "q": "Giới thiệu ngắn về công ty nơi em thực tập.", "a": "Công ty TNHH MTV X20 Nam Định làm dệt, nhuộm, in hoa và may mặc, do Công ty Cổ phần X20 nắm 100% vốn.", "p": ["Nguồn gốc: công ty mẹ đi lên từ Xưởng may đo hàng kỹ, ra đời ngày 18/02/1957 để phục vụ quân trang.", "Các mốc: năm 1998 lập Xí nghiệp Dệt vải Nam Định, năm 2014 chuyển ra Khu công nghiệp Hòa Xá, năm 2017 thành công ty TNHH một thành viên.", "Sản phẩm: vải và quần áo quân đội, ngoài ra có tất, khăn mặt, vải dệt kim, vải in hoa, chăn ga gối đệm DoubleKiss."], "l": "Ví dụ", "e": "Theo số liệu tháng 10/2017, mỗi năm công ty có thể làm 5 triệu mét vải, nhuộm 1,5 triệu mét vải dệt thoi và in hoa trên 4 triệu mét."},
+{"n": 31, "s": 0, "ch": "Chương 1: Công ty và an toàn lao động", "q": "Em thực tập ở đâu và quan sát được những gì?", "a": "Em thực tập tại Chi nhánh Hà Nội, số 1 Đàm Quang Trung, phường Phúc Lợi, và quan sát ba khu vực.", "p": ["Khu mắc sợi, dùng máy mắc phân băng SHGA-215.", "Khu máy dệt kiếm.", "Khu kiểm tra chất lượng vải."], "l": "Ví dụ", "e": "Xưởng nhuộm và in hoa đặt ở Nam Định, nên báo cáo chỉ giới thiệu qua."},
+{"n": 32, "s": 1, "ch": "Chương 1: Công ty và an toàn lao động", "q": "Nêu các quy tắc an toàn khi làm việc tại xưởng dệt.", "a": "Quy tắc chung là máy dừng hẳn mới được đưa tay vào.", "p": ["Máy mắc: đứng xa trống và trục đang quay, máy dừng mới gỡ rối và nối sợi.", "Máy dệt: không đưa tay vào vùng khung go, lược và đường chạy của kiếm.", "Máy kiểm tra vải: không để tay hoặc dụng cụ nhọn gần trục dẫn, vải dừng mới sửa lỗi."], "l": "Ví dụ", "e": "Máy rung, kêu lạ hoặc có mùi khét thì dừng máy và báo ngay người phụ trách."},
+{"n": 33, "s": 0, "ch": "Chương 1: Công ty và an toàn lao động", "q": "5S là gì? Áp dụng ở khu mắc sợi thế nào?", "a": "5S là Sàng lọc, Sắp xếp, Sạch sẽ, Săn sóc, Sẵn sàng, dùng để giữ nơi làm việc gọn và an toàn.", "p": ["Xếp búp và trục theo mã.", "Thu gom sợi thừa.", "Giữ lối đi thông thoáng."], "l": "Ví dụ", "e": "Bảng 5S treo tại xưởng, có ảnh ở Hình 3.8."},
+{"n": 34, "s": 0, "ch": "Kiến thức ngoài báo cáo nên biết", "q": "Máy dệt kiếm có phải là máy dệt có thoi không?", "a": "Không. Máy dệt kiếm là máy dệt không thoi, nhưng vải nó làm ra vẫn gọi là vải dệt thoi.", "p": ["“Vải dệt thoi” là tên loại vải có sợi dọc và sợi ngang đan với nhau.", "Máy có thoi dùng con thoi mang theo sợi ngang.", "Máy không thoi dùng kiếm, khí, nước hoặc kẹp để đưa sợi ngang."], "l": "Ví dụ", "e": "Công ty đã thanh lý 389 máy dệt thoi cũ và mua 48 máy dệt kiếm để nâng chất lượng vải, giảm lao động."},
+{"n": 35, "s": 0, "ch": "Kiến thức ngoài báo cáo nên biết", "q": "Mắc phân băng khác mắc đồng loạt thế nào?", "a": "Mắc phân băng quấn từng băng lên trống, còn mắc đồng loạt cuốn sợi trải hết khổ thẳng lên trục mắc.", "p": ["Phân băng: cần ít búp hơn, hợp với hàng sọc, nhiều màu, số lượng ít.", "Đồng loạt: năng suất cao hơn, hợp với hàng một màu, số lượng lớn.", "Sau mắc đồng loạt phải ghép nhiều trục mắc mới đủ số sợi, thường ghép ở khâu hồ."], "l": "Ví dụ", "e": "Bài tính của báo cáo có sợi mộc và sợi màu theo mẫu, hợp với mắc phân băng."},
+{"n": 36, "s": 0, "ch": "Kiến thức ngoài báo cáo nên biết", "q": "Vì sao phải hồ sợi dọc? Khi nào có thể bỏ qua?", "a": "Hồ tạo lớp màng bọc sợi, giúp sợi dọc chịu được ma sát và lực kéo khi dệt.", "p": ["Tăng độ bền, sợi ít đứt hơn.", "Ép xơ sát vào thân sợi, sợi bớt xù lông.", "Giảm hư hại khi sợi cọ vào lamen, mắt go và khe lược."], "l": "Ví dụ", "e": "Sợi xe như Nm34/2 bền hơn sợi đơn, nên nhiều mặt hàng có thể không cần hồ."},
+{"n": 37, "s": 0, "ch": "Kiến thức ngoài báo cáo nên biết", "q": "Máy dệt kiếm khác máy dệt thổi khí thế nào?", "a": "Máy kiếm kẹp sợi ngang để đưa đi, còn máy thổi khí dùng luồng khí nén đẩy sợi qua.", "p": ["Tốc độ: máy thổi khí nhanh hơn.", "Loại sợi: máy kiếm dệt được nhiều loại sợi và nhiều màu sợi ngang hơn.", "Chi phí: máy thổi khí tốn thêm khí nén."], "l": "Ví dụ", "e": "Công ty có cả hai loại, gồm máy dệt kiếm và 20 máy thổi khí Toyota."}];
+const P=[[1,'Trục dệt','chứa và nhả sợi dọc',84,284],[2,'Lamen','báo sợi dọc đứt để máy dừng',224,186],[3,'Khung go','nâng, hạ sợi dọc để mở miệng vải',326,106],[4,'Lược','đập sợi ngang vào vải',408,120],[5,'Kiếm','đưa sợi ngang qua miệng vải',456,277],[6,'Đường dệt','chỗ sợi trở thành vải',500,169],[7,'Bộ giữ biên','chống co hai mép vải',566,169],[8,'Lô kéo','quyết định mật độ sợi ngang',640,241],[9,'Trục cuộn','thu vải đã dệt',690,318]];
+const C=[['Lamen','Báo sợi dọc đứt','Dây go','Nâng, hạ sợi dọc'],['Trục dệt','Nhả sợi dọc ở phía sau máy','Trục cuộn','Thu vải ở phía trước máy'],['Lô kéo','Quyết định mật độ sợi ngang','Trục cuộn','Chỉ thu vải'],['Trống mắc','Nhận từng băng sợi','Trục sợi','Nhận cả tấm sợi'],['Lược dệt','Chia sợi dọc và đập sợi ngang','Lược mắc','Chỉ chia sợi theo bề rộng băng'],['Kiếm trao','Đưa sợi đến gần giữa khổ','Kiếm nhận','Kéo sợi tiếp về biên kia']];
+const N=[['1.320 đầu','Số đầu sợi trong bài tính'],['168 cm','Chiều rộng trục'],['2.000 m','Chiều dài mắc'],['6 × 220 đầu','6 băng, mỗi băng 220 đầu, rộng 28 cm'],['7,86 sợi/cm','Mật độ sợi trên trục, 1.320 ÷ 168'],['17 m/g','Chỉ số thực của sợi Nm34/2'],['155,3 kg','Khối lượng sợi. Cộng hao hụt 0,25% thành 155,7 kg'],['0,5 mm','Đoạn vải kéo mỗi lượt khi mật độ là 20 sợi/cm'],['SHGA-215','Máy mắc phân băng của xưởng'],['48 máy','Máy dệt kiếm mua mới các năm 2002 và 2004'],['20 máy','Máy dệt thổi khí Toyota, đầu tư khi ra Hòa Xá năm 2014'],['1957, 1998, 2014, 2017','Công ty mẹ ra đời, lập xí nghiệp dệt, về Hòa Xá, thành công ty TNHH một thành viên']];
+const V=[['[1] và [3] là tài liệu nào?','Mục 4.4 ghi nguồn [1, 3] nhưng báo cáo không có danh mục tài liệu tham khảo.','Bổ sung danh mục, hoặc nhớ tên hai tài liệu.'],['Sao em thực tập ở Hà Nội lại xem được máy dệt?','Mục 1.1 ghi nhà máy dệt ở Nam Định, còn Chi nhánh Hà Nội đăng ký ngành chính là may trang phục.','Xác nhận lại với xưởng máy trong ảnh đặt ở đâu.'],['Công ty TNHH một thành viên có Hội đồng quản trị không?','Mục 1.1 ghi “Chủ tịch Hội đồng quản trị” ngay sau vốn và lao động của X20 Nam Định.','Kiểm tra lại đây có phải chức vụ ở công ty mẹ không. Công ty TNHH một thành viên do tổ chức làm chủ có [Hội đồng thành viên hoặc Chủ tịch công ty](https://luatminhkhue.vn/co-cau-to-chuc-quan-ly-cua-cong-ty-trach-nhiem-huu-han-mot-thanh-vien-la-to-chuc-.aspx).'],['Trục bông là trục gì?','Mục 3.3 tính cho “trục bông” mà không giải thích.','Trong dệt khăn, trục bông là trục sợi tạo vòng bông, khác với trục nền. Hình 2.2 cũng có một trục đặt cao và một trục ở dưới. Hỏi lại xưởng để chắc.'],['Máy em xem là loại nào, hãng nào?','Mục 2.3 nêu cả máy một kiếm và hai kiếm, không nói xưởng dùng loại nào.','Hỏi lại xưởng, ghi tên hãng và số kiếm.'],['Hai nút vàng để làm gì?','Mục 4.2 nói không xác định được chức năng hai nút vàng trên máy kiểm tra vải.','Hỏi lại xưởng. Nếu chưa biết thì nói thẳng là nút không có nhãn nên em không kết luận.']];
+const $=i=>document.getElementById(i),md=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https[^)]+)\)/g,'<a href="$2">$1</a>');
+const KEY='on-van-dap-det-thoi';let M={};try{M=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
+const ids=f=>D.filter(d=>f=='all'||(f=='star'?d.s:f=='weak'?M[d.n]==2:f=='new'?!M[d.n]:d.ch.startsWith(f))).map(d=>d.n);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+let S={f:'all',q:ids('all'),i:0,o:[0,0,0],x:0};
+const go=(q,x)=>{S={...S,q,i:0,o:[0,0,0],x:x||0};card()};
+const at=i=>{S.i=i;S.o=[0,0,0];card()};
+
+const card=()=>{const c=$('card');$('loc').value=S.f;
+ if(!S.q.length){c.innerHTML='<h2 id="cau">Chưa có câu nào trong nhóm này</h2><div class="bar"><button data-a="all">Ôn tất cả 37 câu</button></div>';return}
+ if(S.i>=S.q.length){const w=S.q.filter(n=>M[n]==2),k=S.q.filter(n=>M[n]==1).length;c.innerHTML=`<h2 id="cau" tabindex="-1">Xong lượt này: ${k} trên ${S.q.length} câu đã thuộc</h2><p>${w.length?`Còn ${w.length} câu chưa chắc. Ôn lại ngay lúc này là dễ nhớ nhất.`:'Bốc thăm thêm 5 câu để thử phản xạ.'}</p><div class="bar">${w.length?`<button data-a="again">Ôn lại ${w.length} câu chưa chắc</button>`:''}<button data-a="boc">Bốc 5 câu khác</button><button data-a="all">Ôn tất cả</button></div>`;return}
+ const d=D.find(d=>d.n==S.q[S.i]),m=M[d.n];
+ const T=[['1','Câu chốt','nó là gì, dùng để làm gì',md(d.a)],['3','Ba ý','ba bộ phận, ba bước hoặc ba lý do','<ol>'+d.p.map(p=>`<li>${md(p)}</li>`).join('')+'</ol>'],['1',d.l,'một con số, một lỗi hoặc một cảnh ở xưởng',md(d.e)]];
+ c.innerHTML=`<div id="meta"><span>${S.x?'Bốc thăm: ':''}Câu ${d.n}${d.s?' ★':''}, ${d.ch.startsWith('Kiến')?'ngoài báo cáo':d.ch.split(':')[0].toLowerCase()}${m?m==1?', đã thuộc':', chưa chắc':''}</span><span>${S.i+1}/${S.q.length}</span></div>
+ <h2 id="cau">${d.q}</h2><p>Nói to câu trả lời trước, rồi bấm từng ô để so.</p><div id="slots">${T.map((t,i)=>S.o[i]?`<div class="o"><span class="big">${t[0]}</span><div><b class="l">${t[1]}</b>${t[3]}</div></div>`:`<button class="o" data-o="${i}"><span class="big">${t[0]}</span><span>${i==2?'Ví dụ':t[1]}: ${t[2]}</span></button>`).join('')}</div>
+ ${S.o.every(Boolean)?'':'<div class="bar"><button data-a="open">Mở hết đáp án</button></div>'}
+ <div id="act"><button id="no" data-m="2">Chưa chắc</button><button id="yes" data-m="1">Đã thuộc</button></div>
+ <div id="di"><button data-a="prev"${S.i?'':' disabled style="visibility:hidden"'}>Câu trước</button><button data-a="next">Câu sau</button></div>`};
+
+const loom=a=>{const s=$('khung'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const k=D.filter(d=>M[d.n]==1).length,w=D.filter(d=>M[d.n]==2).length,n=k+w,g=W>420?9:7,h=(H-Math.min(70,H*.36))/37,y0=H-n*h,rh=Math.min(34,H*.2);
+ $('so').textContent=k;let t=`<rect x="0" y="${y0}" width="${W}" height="${n*h}" fill="#0a2c47"/><path d="${Array.from({length:Math.ceil(W/g)},(_,i)=>`M${i*g+g/2} 0V${H}`).join('')}" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/>`;
+ for(let i=0;i<n;i++)t+=`<path class="r" d="M0 ${H-(i+.5)*h}H${W}" stroke="${i<k?'#fff':'#ff6a59'}" stroke-width="${Math.max(1.2,h*.82)}" stroke-dasharray="${g*1.35} ${g*.65}" stroke-dashoffset="${i%2?g:0}"/>`;
+ t+=`<g id="luoc"><rect x="0" y="${y0-rh}" width="${W}" height="${rh}" fill="#fff" fill-opacity=".16"/><rect x="0" y="${y0-rh-5}" width="${W}" height="6" fill="#fff"/><rect x="0" y="${y0-4}" width="${W}" height="4" fill="#fff"/></g>`;s.innerHTML=t;
+ s.setAttribute('aria-label',`Tấm vải trên khung dệt: ${k} câu đã thuộc, ${w} câu chưa chắc, ${37-n} câu chưa học`);
+ if(a&&!matchMedia('(prefers-reduced-motion:reduce)').matches){$('luoc').animate([{transform:`translateY(-${rh*.8}px)`},{transform:'translateY(0)',offset:.75},{transform:'translateY(-3px)',offset:.88},{transform:'none'}],{duration:480,easing:'ease-in'});const r=s.querySelectorAll('.r')[a==1?k-1:n-1];if(r)r.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:300,easing:'ease-out'})}};
+
+const list=()=>{let c='';$('list').innerHTML=D.map(d=>(d.ch!=c?`<h3>${c=d.ch}</h3>`:'')+`<button data-n="${d.n}"><i class="${['','k','w'][M[d.n]||0]}"></i><span>${d.n}${d.s?'★':''}</span><span>${d.q}<span style="color:var(--sub)">${['',' Đã thuộc.',' Chưa chắc.'][M[d.n]||0]}</span></span></button>`).join('')};
+const next=()=>at(Math.min(S.i+1,S.q.length));
+const mark=v=>{const n=S.q[S.i];if(!n)return;const old=M[n];M[n]=v;save();loom(old==v?0:v);list();next()};
+const boc=()=>{S.f='all';go(mix(ids('all')).slice(0,5),1)};
+$('card').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset;
+ if(a.o){S.o[a.o]=1;card();const z=$('slots').querySelector('button.o');if(z)z.focus({preventScroll:true})}else if(a.m)mark(+a.m);
+ else if(a.a=='open'){S.o=[1,1,1];card()}else if(a.a=='prev')at(S.i-1);else if(a.a=='next')next();else if(a.a=='boc')boc();else if(a.a=='again')go(S.q.filter(n=>M[n]==2));else if(a.a=='all'){S.f='all';go(ids('all'))}};
+$('loc').onchange=e=>{S.f=e.target.value;go(ids(S.f))};
+$('tron').onclick=()=>go(mix(S.q),S.x);$('boc').onclick=boc;
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.f='all';S.x=0;S.q=ids('all');at(S.q.indexOf(+b.dataset.n));$('the').scrollIntoView()};
+let hoi=0;$('xoa').onclick=e=>{const b=e.target;if(!hoi){hoi=1;b.textContent='Bấm lần nữa để xóa hết đánh dấu';setTimeout(()=>{hoi=0;b.textContent='Xóa tiến độ'},4000);return}M={};save();loom();list();card();hoi=0;b.textContent='Đã xóa tiến độ'};
+addEventListener('keydown',e=>{if(e.target.closest('select,button,a,summary,.bd')&&e.key==' '||e.target.closest('select')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key=='ArrowRight')next();else if(e.key=='ArrowLeft'&&S.i)at(S.i-1);else if(e.key==' '&&scrollY<200&&S.i<S.q.length){e.preventDefault();S.o=[1,1,1];card()}});
+
+let B={},cur=0;const may=()=>{$('bds').innerHTML=P.map(p=>`<g class="bd${cur==p[0]?' c':''}" data-b="${p[0]}" role="button" tabindex="0" aria-label="Bộ phận số ${p[0]}"><circle cx="${p[3]}" cy="${p[4]}" r="16"/><text x="${p[3]}" y="${p[4]+6}">${p[0]}</text></g>`).join('');
+ $('bp').innerHTML=[['Cấp sợi dọc',0,2],['Tạo vải',2,6],['Thu vải',6,9]].map(z=>`<div><h3>${z[0]}</h3>${P.slice(z[1],z[2]).map(p=>`<button data-b="${p[0]}" class="${cur==p[0]?'c':''}"><b>${p[0]}</b><span>${B[p[0]]?`<b>${p[1]}</b>: ${p[2]}`:'Bấm để xem tên'}</span></button>`).join('')}</div>`).join('');$('hien').textContent=P.every(p=>B[p[0]])?'Ẩn hết tên':'Hiện hết tên'};
+$('may').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const n=+b.dataset.b,l=b.tagName=='BUTTON';cur=n;B[n]=l?!B[n]:1;may();(l?$('bp'):$('bds')).querySelector(`[data-b="${n}"]`).focus({preventScroll:true})};
+$('may').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('.bd')){e.preventDefault();e.target.closest('.bd').dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+$('hien').onclick=()=>{const all=P.every(p=>B[p[0]]);B={};cur=0;if(!all)P.forEach(p=>B[p[0]]=1);may()};
+
+$('tb').innerHTML=C.map(c=>`<tr><td><b>${c[0]}</b>${c[1]}</td><td><b>${c[2]}</b>${c[3]}</td></tr>`).join('');
+$('dl').innerHTML=N.map(n=>`<div><dt>${n[0]}</dt><dd>${n[1]}</dd></div>`).join('');
+$('ul').innerHTML=V.map(v=>`<li><h3>${v[0]}</h3><p>${v[1]}</p><p>${md(v[2])}</p></li>`).join('');
+const start=d=>{if(d&&d.S&&Array.isArray(d.S.q)){S=d.S;B=d.B||{}}card();list();may();loom()};
+const ro=new ResizeObserver(()=>loom());ro.observe($('khung'));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,B}));hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body></html>
